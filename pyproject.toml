@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rotation-prior"
+version = "1.0.0"
+description = "Rotation-speed priors for F stars from the Gaia DR3 rotation grid"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy"]
+
+[project.optional-dependencies]
+notebook = ["matplotlib", "jupyter"]
+
+[project.scripts]
+rotation-prior = "rotation_prior.cli:main"
+
+[tool.setuptools]
+packages = ["rotation_prior"]
+
+[tool.setuptools.package-data]
+rotation_prior = ["data/*.csv"]
